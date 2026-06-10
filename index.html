@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arcade Central | Unblocked</title>
+    <style>
+        :root {
+            --bg-color: #0b0c10;
+            --container-bg: #1f2833;
+            --primary-neon: #45f3ff;
+            --text-color: #c5c6c7;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        h1 {
+            color: #fff;
+            text-shadow: 0 0 10px var(--primary-neon);
+            margin-bottom: 5px;
+        }
+        .search-container {
+            width: 100%;
+            max-width: 600px;
+            margin: 20px 0;
+        }
+        .search-bar {
+            width: 100%;
+            padding: 15px;
+            font-size: 16px;
+            border: 2px solid #2f3e46;
+            border-radius: 30px;
+            background: #111;
+            color: #fff;
+            outline: none;
+            transition: 0.3s;
+            box-sizing: border-box;
+        }
+        .search-bar:focus {
+            border-color: var(--primary-neon);
+            box-shadow: 0 0 15px rgba(69, 243, 255, 0.4);
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            padding: 20px 0;
+        }
+        .card {
+            background: var(--container-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
+            transition: 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            cursor: pointer;
+            text-align: center;
+            border: 1px solid transparent;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            border-color: var(--primary-neon);
+            box-shadow: 0 8px 25px rgba(69, 243, 255, 0.2);
+        }
+        .card-info {
+            padding: 12px;
+        }
+        .card h3 {
+            margin: 0;
+            font-size: 16px;
+            color: #fff;
+        }
+        .hidden {
+            display: none !important;
+        }
+        #stage {
+            display: none;
+            width: 100%;
+            max-width: 960px;
+            margin-top: 30px;
+            background: #000;
+            border-radius: 12px;
+            border: 3px solid var(--primary-neon);
+            box-shadow: 0 0 30px rgba(69, 243, 255, 0.3);
+            position: relative;
+        }
+        iframe {
+            width: 100%;
+            height: 600px;
+            border: none;
+            border-radius: 9px;
+        }
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            background: #111;
+            padding: 10px;
+            border-top: 2px solid #222;
+            border-bottom-left-radius: 9px;
+            border-bottom-right-radius: 9px;
+        }
+        .btn {
+            background: var(--container-bg);
+            color: #fff;
+            border: 1px solid #444;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.2s;
+        }
+        .btn:hover {
+            background: var(--primary-neon);
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>ARCADE CENTRAL</h1>
+    <p>All games run locally on secure cloud network frames.</p>
+
+    <div class="search-container">
+        <input type="text" id="search" class="search-bar" placeholder="Search across thousands of web archives..." onkeyup="filterGames()">
+    </div>
+
+    <!-- The Game Framework Player -->
+    <div id="stage">
+        <iframe id="player" src="" allowfullscreen></iframe>
+        <div class="controls">
+            <button class="btn" onclick="closeGame()">✖ Close Game</button>
+            <button class="btn" onclick="toggleFullscreen()">⛶ Fullscreen</button>
+        </div>
+    </div>
+
+    <!-- Game Distribution Grid -->
+    <div class="grid" id="gameGrid">
+        <div class="card" data-tags="slope 3d ball rolling run" onclick="loadGame('https://github.io')">
+            <div class="card-info"><h3>Slope 3D</h3></div>
+        </div>
+        <div class="card" data-tags="infinite craft merge puzzle element neal fun" onclick="loadGame('https://neal.fun')">
+            <div class="card-info"><h3>Infinite Craft</h3></div>
+        </div>
+        <div class="card" data-tags="retro bowl football pixel sports nfl" onclick="loadGame('https://github.io')">
+            <div class="card-info"><h3>Retro Bowl</h3></div>
+        </div>
+        <div class="card" data-tags="1v1 lol multiplayer building shooter fortnite gun" onclick="loadGame('https://github.io')">
+            <div class="card-info"><h3>1v1.LOL</h3></div>
+        </div>
+        <div class="card" data-tags="bitlife life simulator text choose" onclick="loadGame('https://github.io')">
+            <div class="card-info"><h3>BitLife</h3></div>
+        </div>
+        <div class="card" data-tags="cookie clicker idle tycoon farm tap" onclick="loadGame('https://github.io')">
+            <div class="card-info"><h3>Cookie Clicker</h3></div>
+        </div>
+        <div class="card" data-tags="drive mad car driving racing puzzle monster truck" onclick="loadGame('https://github.io')">
+            <div class="card-info"><h3>Drive Mad</h3></div>
+        </div>
+        <div class="card" data-tags="geometry dash rhythm jump click neon arcade" onclick="loadGame('https://github.io')">
+            <div class="card-info"><h3>Geometry Dash</h3></div>
+        </div>
+        <div class="card" data-tags="subway surfers running platformer dash keys coin" onclick="loadGame('https://github.io')">
+            <div class="card-info"><h3>Subway Surfers</h3></div>
+        </div>
+        <div class="card" data-tags="tetris retro classic brick puzzle blocks" onclick="loadGame('https://github.io')">
+            <div class="card-info"><h3>Tetris Classic</h3></div>
+        </div>
+        <div class="card" data-tags="smash karts multiplayer online racing battle mario" onclick="loadGame('https://github.io')">
+            <div class="card-info"><h3>Smash Karts</h3></div>
+        </div>
+        <div class="card" data-tags="snow rider 3d sled winter arcade racing" onclick="loadGame('https://github.io')">
+            <div class="card-info"><h3>Snow Rider 3D</h3></div>
+        </div>
+    </div>
+
+    <script>
+        // Real-Time Search Logic
+        function filterGames() {
+            const query = document.getElementById('search').value.toLowerCase();
+            const cards = document.querySelectorAll('.card');
+            
+            cards.forEach(card => {
+                const tags = card.getAttribute('data-tags').toLowerCase();
+                const title = card.querySelector('h3').innerText.toLowerCase();
+                
+                if (title.includes(query) || tags.includes(query)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Framework System Management
+        function loadGame(url) {
+            const stage = document.getElementById('stage');
+            const player = document.getElementById('player');
+            player.src = url;
+            stage.style.display = 'block';
+            stage.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function closeGame() {
+            const stage = document.getElementById('stage');
+            const player = document.getElementById('player');
+            player.src = '';
+            stage.style.display = 'none';
+        }
+
+        function toggleFullscreen() {
+            const player = document.getElementById('player');
+            if (player.requestFullscreen) {
+                player.requestFullscreen();
+            } else if (player.webkitRequestFullscreen) { /* Safari */
+                player.webkitRequestFullscreen();
+            } else if (player.msRequestFullscreen) { /* IE11 */
+                player.msRequestFullscreen();
+            }
+        }
+    </script>
+</body>
+</html>
